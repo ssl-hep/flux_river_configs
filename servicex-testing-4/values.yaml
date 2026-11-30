@@ -128,17 +128,10 @@ spec:
 
     temporal:
       server:
-
         frontend:
-          affinity:
-            nodeAffinity:
-              requiredDuringSchedulingIgnoredDuringExecution:
-                nodeSelectorTerms:
-                  - matchExpressions:
-                      - key: kubernetes.io/hostname
-                        operator: NotIn
-                        values:
-                          - river-c075.ssl-hep.org
+          service:
+            port: 17233
+            httpPort: 17243
         config:
           persistence:
             datastores:
