@@ -123,6 +123,8 @@ spec:
       pullPolicy: Always
       logLevel: DEBUG
       workerBackend: kubernetes
+      database:
+        existingSecret: servicex-orchestrator-db
 
     postgres:
       enabled: true

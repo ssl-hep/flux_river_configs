@@ -12,11 +12,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: servicex-repo
-      version: "v1.9.0"
-      # chart: helm/servicex
-      # sourceRef:
-      #   kind: GitRepository
-      #   name: gitrepo
+      version: "1.9.0"
   interval: 5m
   values:
     objectStore:
