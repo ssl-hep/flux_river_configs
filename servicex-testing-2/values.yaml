@@ -82,6 +82,8 @@ spec:
         enabled: false
 
     codeGen:
+      atlasr25:
+        tag: v1.9.0
       topcp:
         enabled: true
       uproot:
