@@ -7,18 +7,16 @@ metadata:
 spec:
   releaseName: servicex-release-testing-4
   serviceAccountName: servicex-testing-4
-  # chart:
-  #   spec:
-  #     chart: servicex
-  #     sourceRef:
-  #       kind: HelmRepository
-  #       name: servicex-repo
-  #     version: ">=v1.8.2"
-  chart: helm/servicex
-    sourceRef:
-      kind: GitRepository
-      name: gitrepo
-    interval: 5m
+  chart:
+    spec:
+      chart: ./helm/servicex
+      sourceRef:
+        kind: GitRepository
+        name: gitrepo
+      # Rebuild the chart on every new commit, not only when Chart.yaml's version changes
+      reconcileStrategy: Revision
+      interval: 5m
+  interval: 5m
   values:
     objectStore:
       enabled: true
@@ -26,31 +24,30 @@ spec:
       publicURL: testing-4-minio.servicex.ssl-hep.org
       useTLS: false
       useClientTLS: true
+    logging:
+      vector:
+        enabled: true
+        transformer:
+          enabled: true
     app:
-      logLevel: "debug"
       adminEmail: bengal1@illinois.edu
       pullPolicy: Always
-      tag: oidc-device-flow
-      oauthDeviceFlowClientID: 2e207224-b86a-4dff-81b7-3dc2aafd672e
-      allowAllAfterAuth: true
+      tag: temporal
       auth: true
       replicas: 1
+      logLevel: INFO
       mailgunDomain: servicex.ssl-hep.org
-      # need dummy values so that it's in the config file
-      slackSigningSecret: "dummy"
-      newSignupWebhook: "dummy"
-      sqlalchemyEngineOptions: '{"pool_pre_ping": True}'
+      slackSigningSecret: dummy
+      newSignupWebhook: dummy
+      sqlalchemyEngineOptions: '{"pool_pre_ping": True }'
+      allowAllAfterAuth: true
+      oauthDeviceFlowClientID: 2e207224-b86a-4dff-81b7-3dc2aafd672e
       ingress:
         enabled: true
         tls:
           enabled: true
           host: servicex-release-testing-4.servicex.ssl-hep.org
           clusterIssuer: letsencrypt-prod
-
-    x509Secrets:
-      vomsOrg: atlas
-      pullPolicy: Always
-
     rabbitmq:
       clusterDomain: river-dev
       nodeselector:
@@ -77,22 +74,24 @@ spec:
       auth:
         existingErlangSecret: servicex-secrets
         existingPasswordSecret: servicex-secrets
-    
+    x509Secrets:
+      vomsOrg: atlas
     didFinder:
       rucio:
+        servicex_latitude: 41.78
+        servicex_longitude: -87.7
         enabled: true
         replicaSorterEnabled: true
         geoIPURL: https://ponyisi.web.cern.ch/public/GeoLite2-City.mmdb
+        tag: temporal
       CERNOpenData:
         enabled: true
+        tag: temporal
       xrootd:
         enabled: true
+        tag: temporal
 
     codeGen:
-      topcp:
-        enabled: true
-        defaultScienceContainerImage: kyungeonchoi/servicex_science_image_topcp
-        defaultScienceContainerTag: "v2.23.0_v0.5"
       uproot-raw:
         enabled: true
       uproot:
@@ -108,19 +107,25 @@ spec:
 
     transformer:
       cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094,c115.af.uchicago.edu:1094"'
-      # sidecarImage: ponyisi/servicex_sidecar_transformer
-      # sidecarTag: enable-davs
+      sidecarTag: temporal
       autoscaler:
         enabled: true
         cpuScaleThreshold: 20
-        minReplicas: 20
+        minReplicas: 10
         maxReplicas: 750
       cpuLimit: 1
-      scienceContainerPullPolicy: Always
-    
+      memoryLimit: 3Gi
+      cpuRequest: 500m
+      memoryRequest: 1Gi
+
+    orchestrator:
+      tag: temporal
+      pullPolicy: Always
+      logLevel: DEBUG
+      workerBackend: kubernetes
+
     postgres:
       enabled: true
-    
     postgresql:
       primary:
         persistence:
@@ -143,7 +148,6 @@ spec:
       service:
         ports:
           api: 9000
-      replicas: 4
       ingress:
         enabled: true
         annotations:
@@ -160,16 +164,8 @@ spec:
           cert-manager.io/cluster-issuer: letsencrypt-prod
           acme.cert-manager.io/http01-edit-in-place: "true"
         hostname: "testing-4-minio.servicex.ssl-hep.org"
-    
     minioCleanup:
       enabled: true
-
     gridAccount: sxatlas
-  
     rbacEnabled: true
-  
     secrets: servicex-secrets
-  
-    logging:
-      logstash:
-        logs: "https://atlas-kibana.mwt2.org:5601/s/servicex/app/dashboards?auth_provider_hint=anonymous1#/view/2d2b3b40-f34e-11ed-a6d8-9f6a16cd6d78?embed=true&_g=()&show-time-filter=true"

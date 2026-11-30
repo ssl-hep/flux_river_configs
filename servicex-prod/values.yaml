@@ -87,18 +87,15 @@ spec:
         enabled: true
       uproot:
         enabled: true
-        # defaultScienceContainerTag: uproot5
       python:
         enabled: true
       atlasr21:
         enabled: true
-        # defaultScienceContainerTag: 21.2.231
       atlasr22:
         enabled: true
-        # defaultScienceContainerTag: 22.2.107
       cmssw-5-3-32:
         enabled: true
-        # defaultScienceContainerTag: cmssw-5-3-32
+
     transformer:
       scienceContainerPullPolicy: Always
       # cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'

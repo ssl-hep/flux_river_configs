@@ -7,4 +7,4 @@ spec:
   interval: 5m
   url: https://github.com/ssl-hep/ServiceX.git
   ref:
-    branch: oidc-device-flow
+    branch: temporal
