@@ -12,7 +12,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: servicex-repo
-      version: "1.9.0-rc.4"
+      version: "1.9.0"
   interval: 5m
 
   values:
@@ -32,13 +32,14 @@ spec:
       adminEmail: bengal1@illinois.edu
       pullPolicy: Always
       auth: true
-      tag: vector_logging
-      replicas: 3
-      sqlalchemyEngineOptions: '{"pool_pre_ping": True }'
-
+      replicas: 1
+      logLevel: INFO
       mailgunDomain: servicex.ssl-hep.org
-      slackSigningSecret: "dummy"
-      newSignupWebhook: "dummy"
+      slackSigningSecret: dummy
+      newSignupWebhook: dummy
+      sqlalchemyEngineOptions: '{"pool_pre_ping": True }'
+      allowAllAfterAuth: true
+      oauthDeviceFlowClientID: 2e207224-b86a-4dff-81b7-3dc2aafd672e
       ingress:
         enabled: true
         tls:
