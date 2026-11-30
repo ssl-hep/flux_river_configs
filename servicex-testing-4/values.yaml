@@ -126,6 +126,21 @@ spec:
       database:
         existingSecret: servicex-orchestrator-db
 
+    temporal:
+      server:
+        config:
+          persistence:
+            datastores:
+              default:
+                sql:
+                  password: null
+                  existingSecret: servicex-secrets
+                  secretKey: postgresql-password
+              visibility:
+                sql:
+                  password: null
+                  existingSecret: servicex-secrets
+                  secretKey: postgresql-password
     postgres:
       enabled: true
     postgresql:
