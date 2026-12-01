@@ -111,15 +111,12 @@ spec:
       cacheVPSCheckInterval: 1800
       cacheVPSLivenessURL: https://vps.cern.ch/liveness
       sidecarTag: temporal
-      autoscaler:
-        enabled: true
-        cpuScaleThreshold: 20
-        minReplicas: 10
-        maxReplicas: 750
       cpuLimit: 1
       memoryLimit: 3Gi
       cpuRequest: 500m
       memoryRequest: 1Gi
+      maxWorkers: 200
+
 
     orchestrator:
       tag: temporal
