@@ -83,6 +83,10 @@ spec:
       xrootd:
         enabled: true
 
+    codeGen:
+      atlasr25:
+        tag: "river-testing1-funcadl-xaod@sha256:1b0d55851fc56e8aa5da75d7d7a628a4c9a18295a5da5848b366658d1c355d4a"
+
     # codeGen:
     #   uproot-raw:
     #     defaultScienceContainerImage: sslhep/servicex_science_image_combined_root
