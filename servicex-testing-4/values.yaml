@@ -196,6 +196,6 @@ spec:
     rbacEnabled: true
     secrets: servicex-secrets
 
-  scheduledTasks:
-    kubernetesCleanup:
-      enabled: false
+    scheduledTasks:
+      kubernetesCleanup:
+        enabled: false
