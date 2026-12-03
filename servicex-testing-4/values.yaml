@@ -111,6 +111,11 @@ spec:
       cacheVPSCheckInterval: 1800
       cacheVPSLivenessURL: https://vps.cern.ch/liveness
       sidecarTag: temporal
+      # Most transformer pilots the orchestrator runs at once across all requests,
+      # given to the oldest requests first. 0 for no cluster-wide cap.
+      # Requests that get no slot wait in line; size it so none waits for hours.
+      maxTotalWorkers: 30
+
       cpuLimit: 1
       memoryLimit: 3Gi
       cpuRequest: 500m
@@ -190,3 +195,7 @@ spec:
     gridAccount: sxatlas
     rbacEnabled: true
     secrets: servicex-secrets
+
+  scheduledTasks:
+    kubernetesCleanup:
+      enabled: false
