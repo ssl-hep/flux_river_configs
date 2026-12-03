@@ -8,10 +8,19 @@ spec:
   serviceAccountName: servicex-testing-1
   chart:
     spec:
-      chart: servicex
+      # for Git repo
+      chart: ./helm/servicex
       sourceRef:
-        kind: HelmRepository
-        name: servicex-repo
+        kind: GitRepository
+        name: gitrepo
+      # Rebuild the chart on every new commit, not only when Chart.yaml's version changes
+      reconcileStrategy: Revision
+      interval: 5m
+      # # Below is Helm repo
+      # chart: servicex
+      # sourceRef:
+      #   kind: HelmRepository
+      #   name: servicex-repo
       version: ">=1.9.0"
   interval: 5m
   values:
