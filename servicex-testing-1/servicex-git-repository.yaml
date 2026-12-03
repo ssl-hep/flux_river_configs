@@ -8,4 +8,4 @@ spec:
   interval: 5m
   url: https://github.com/ssl-hep/ServiceX.git
   ref:
-    branch: 1504-change-transformer-k8s-resource-type-from-deployment-to-job
+    branch: fix-proxy-permissions-in-secret-mount
