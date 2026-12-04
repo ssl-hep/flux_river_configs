@@ -114,7 +114,7 @@ spec:
       # Most transformer pilots the orchestrator runs at once across all requests,
       # given to the oldest requests first. 0 for no cluster-wide cap.
       # Requests that get no slot wait in line; size it so none waits for hours.
-      maxTotalWorkers: 30
+      maxTotalWorkers: 1500
 
       cpuLimit: 1
       memoryLimit: 3Gi
