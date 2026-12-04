@@ -90,6 +90,10 @@ spec:
       xrootd:
         enabled: true
         tag: temporal
+      atlasopenmagic:
+        tag: temporal
+      servicex:
+        tag: temporal
 
     codeGen:
       uproot-raw:
