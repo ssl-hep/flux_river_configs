@@ -87,7 +87,6 @@ spec:
         enabled: true
       xrootd:
         enabled: true
-        image: sslhep/servicex-did-finder-xrootd
     codeGen:
       uproot:
         enabled: true
