@@ -29,6 +29,7 @@ spec:
           enabled: true
 
     app:
+      tag: log-cleanup
       adminEmail: bengal1@illinois.edu
       pullPolicy: Always
       auth: true
@@ -94,7 +95,7 @@ spec:
         
     transformer:
       sidecarPullPolicy: Always
-      sidecarTag: vector_logging
+      sidecarTag: log-cleanup
       scienceContainerPullPolicy: IfNotPresent
       cacheVPSSite: AF_200
       cacheVPSCheckInterval: 1800
