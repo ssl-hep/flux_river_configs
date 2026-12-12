@@ -95,6 +95,7 @@ spec:
         
     transformer:
       sidecarPullPolicy: Always
+      sidecarImage: ponyisi/servicex_sidecar_transformer
       sidecarTag: log-cleanup
       scienceContainerPullPolicy: IfNotPresent
       cacheVPSSite: AF_200
