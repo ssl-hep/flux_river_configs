@@ -149,7 +149,7 @@ spec:
 
 
     transformer:
-      sidecarTag: "merge@sha256:6669aeaeafa30b3008d847904888205825e7a138addf35ea3389af919e06af81"
+      sidecarTag: "merge@sha256:58c200836029664a14f71522f6481a483a146782a1aa52e2994a6c1dae65eb7e"
       cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'
       cacheVPSSite: AF_200
       cacheVPSCheckInterval: 1800
