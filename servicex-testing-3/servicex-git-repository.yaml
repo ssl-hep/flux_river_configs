@@ -7,4 +7,5 @@ spec:
   interval: 5m
   url: https://github.com/ssl-hep/ServiceX.git
   ref:
-    branch: develop
+    branch: rogerjanusiak/dashboard-file-activity
+    commit: 2bb96e0cc8de755d131c171e0465d10f670ca742

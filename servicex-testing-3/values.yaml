@@ -8,11 +8,11 @@ spec:
   serviceAccountName: servicex-testing-3
   chart:
     spec:
-      chart: servicex
+      chart: ./helm/servicex
       sourceRef:
-        kind: HelmRepository
-        name: servicex-repo
-      version: "1.9.0"
+        kind: GitRepository
+        name: gitrepo
+      reconcileStrategy: Revision
   interval: 5m
   values:
     objectStore:
@@ -22,6 +22,9 @@ spec:
       useTLS: false
       useClientTLS: true
     app:
+      # ServiceX PR 1675. Pin both images because multiple PRs publish to merge.
+      tag: "merge@sha256:47620ab732cf024645f7127d515091ae61b8949d4772a980e735f38b7313f16f"
+      fileActivitySite: UChicago
       nodeSelector:
         storage: rook
       allowedImagePrefixes: ["sslhep/", "ponyisi/", "gitlab-registry.cern.ch/"]
@@ -69,21 +72,45 @@ spec:
       nodeselector:
         storage: rook
 
+    # The Git chart defaults to develop. Keep other components on the release.
+    x509Secrets:
+      tag: v1.9.0
+
     didFinder:
+      atlasopenmagic:
+        tag: v1.9.0
       rucio:
+        tag: v1.9.0
         enabled: true
         replicaSorterEnabled: true
         geoIPURL: https://ponyisi.web.cern.ch/public/GeoLite2-City.mmdb
         nodeSelector:
           storage: rook
       CERNOpenData:
+        tag: v1.9.0
         enabled: true
       servicex:
+        tag: v1.9.0
         enabled: true
       xrootd:
+        tag: v1.9.0
         enabled: true
 
     codeGen:
+      uproot-raw:
+        tag: v1.9.0
+      uproot:
+        tag: v1.9.0
+      python:
+        tag: v1.9.0
+      rdataframe:
+        tag: v1.9.0
+      atlasr21:
+        tag: v1.9.0
+      atlasr22:
+        tag: v1.9.0
+      topcp:
+        tag: v1.9.0
       atlasr25:
         tag: "river-testing1-funcadl-xaod@sha256:1b0d55851fc56e8aa5da75d7d7a628a4c9a18295a5da5848b366658d1c355d4a"
 
@@ -121,6 +148,7 @@ spec:
 
 
     transformer:
+      sidecarTag: "merge@sha256:6669aeaeafa30b3008d847904888205825e7a138addf35ea3389af919e06af81"
       cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'
       cacheVPSSite: AF_200
       cacheVPSCheckInterval: 1800
@@ -200,5 +228,9 @@ spec:
     secrets: servicex-secrets
 
     logging:
+      vector:
+        enabled: true
+        transformer:
+          enabled: true
       logstash:
         logs: "https://atlas-kibana.mwt2.org:5601/s/servicex/app/dashboards?auth_provider_hint=anonymous1#/view/2612d340-f34e-11ed-a6d8-9f6a16cd6d78?embed=true&_g=()&show-time-filter=true"
