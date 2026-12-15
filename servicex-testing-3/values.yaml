@@ -23,7 +23,7 @@ spec:
       useClientTLS: true
     app:
       # ServiceX PR 1675. Pin both images because multiple PRs publish to merge.
-      tag: "merge@sha256:47620ab732cf024645f7127d515091ae61b8949d4772a980e735f38b7313f16f"
+      tag: "merge@sha256:c4b80fff025b1df36e63010f2704fbd9e0e3bd3b570d72627e10d7a8940e8b94"
       fileActivitySite: UChicago
       nodeSelector:
         storage: rook
