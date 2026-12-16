@@ -8,4 +8,4 @@ spec:
   url: https://github.com/ssl-hep/ServiceX.git
   ref:
     branch: rogerjanusiak/dashboard-file-activity
-    commit: 46bc8910e71e73009ac9930afb1168d3cdb0a5c0
+    commit: f2ac7b7277ca551c629835da6c8b223853e4e0d4
