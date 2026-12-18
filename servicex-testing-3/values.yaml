@@ -80,7 +80,7 @@ spec:
       atlasopenmagic:
         tag: v1.9.0
       rucio:
-        tag: v1.9.0
+        tag: v1.9.0-certificates
         enabled: true
         replicaSorterEnabled: true
         geoIPURL: https://ponyisi.web.cern.ch/public/GeoLite2-City.mmdb
