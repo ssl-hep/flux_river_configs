@@ -8,32 +8,27 @@ spec:
   serviceAccountName: servicex-testing-3
   chart:
     spec:
-      chart: ./helm/servicex
+      chart: servicex
       sourceRef:
-        kind: GitRepository
-        name: gitrepo
-      reconcileStrategy: Revision
+        kind: HelmRepository
+        name: servicex-repo
+      version: ">=1.9.1"
   interval: 5m
   values:
     objectStore:
-      enabled: true
-      internal: true
       publicURL: testing-3-minio.servicex.ssl-hep.org
-      useTLS: false
       useClientTLS: true
+
     app:
-      # ServiceX PR 1675. Pin both images because multiple PRs publish to merge.
+      # Dashboard PR #1675. Pin the app and sidecar because PRs share the merge tag.
       tag: "merge@sha256:e796c226052cc0a50f28b555822d85d2ddf37b93122aef3b0b98a6545ed00d43"
-      fileActivitySite: UChicago
       nodeSelector:
         storage: rook
       allowedImagePrefixes: ["sslhep/", "ponyisi/", "gitlab-registry.cern.ch/"]
       adminEmail: bengal1@illinois.edu
-      pullPolicy: Always
       auth: true
       allowAllAfterAuth: true
       oauthDeviceFlowClientID: 2e207224-b86a-4dff-81b7-3dc2aafd672e
-      replicas: 1
       mailgunDomain: servicex.ssl-hep.org
       slackSigningSecret: "dummy"
       newSignupWebhook: "dummy"
@@ -47,120 +42,30 @@ spec:
 
     rabbitmq:
       clusterDomain: river-dev
-      metrics:
-        enabled: false
-        plugins: rabbitmq_prometheus
-        podAnnotations:
-          prometheus.io/port: "9419"
-          prometheus.io/scrape: "true"
-        prometheusRule:
-          additionalLabels: {}
-          enabled: false
-          namespace: ""
-          rules: []
-        serviceMonitor:
-          additionalLabels: {}
-          enabled: true
-          honorLabels: false
-          interval: 30s
-      persistence:
-        enabled: false
-        storageClass: rook-ceph-block
       auth:
         existingErlangSecret: servicex-secrets
         existingPasswordSecret: servicex-secrets
-      nodeselector:
-        storage: rook
-
-    # The Git chart defaults to develop. Keep other components on the release.
-    x509Secrets:
-      tag: v1.9.0
 
     didFinder:
-      atlasopenmagic:
-        tag: v1.9.0
       rucio:
-        tag: v1.9.0-certificates
-        enabled: true
         replicaSorterEnabled: true
         geoIPURL: https://ponyisi.web.cern.ch/public/GeoLite2-City.mmdb
         nodeSelector:
           storage: rook
-      CERNOpenData:
-        tag: v1.9.0
-        enabled: true
-      servicex:
-        tag: v1.9.0
-        enabled: true
-      xrootd:
-        tag: v1.9.0
-        enabled: true
 
     codeGen:
-      uproot-raw:
-        tag: v1.9.0
-      uproot:
-        tag: v1.9.0
-      python:
-        tag: v1.9.0
-      rdataframe:
-        tag: v1.9.0
-      atlasr21:
-        tag: v1.9.0
-      atlasr22:
-        tag: v1.9.0
-      topcp:
-        tag: v1.9.0
       atlasr25:
         tag: "river-testing1-funcadl-xaod@sha256:1b0d55851fc56e8aa5da75d7d7a628a4c9a18295a5da5848b366658d1c355d4a"
         defaultScienceContainerTag: "25.2.80"
-
-    # codeGen:
-    #   uproot-raw:
-    #     defaultScienceContainerImage: sslhep/servicex_science_image_combined_root
-    #     defaultScienceContainerTag: 5.6.9-6.36.06
-    #     image: ponyisi/servicex_code_gen_raw_uproot
-    #     tag: no-cuts
-
-    #   python:
-    #     image: ponyisi/servicex_code_gen_python
-    #     tag: mount-cvmfs-in-transformers
-    #     defaultScienceContainerImage: ponyisi/servicex_science_image_combined_root
-    #     defaultScienceContainerTag: 5.7.6-6.40.04
-    #     nodeSelector:
-    #       storage: rook
-
-    #   atlasr21:
-    #     image: roger22011/servicex-func-adl-xaod
-    #     tag: test-runner-fix
-    #     defaultScienceContainerTag: "21.2.231"
-
-    #   atlasr22:
-    #     image: roger22011/servicex-func-adl-xaod
-    #     tag: test-runner-fix
-    #     defaultScienceContainerTag: "22.2.107"
-
-    #   atlasr25:
-    #     image: roger22011/servicex-func-adl-xaod
-    #     tag: test-runner-fix
-    #     #defaultScienceContainerTag: "25.2.80"
-    #     defaultScienceContainerTag: "25.2.80"
-
-
 
     transformer:
       sidecarTag: "merge@sha256:58c200836029664a14f71522f6481a483a146782a1aa52e2994a6c1dae65eb7e"
       cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'
       cacheVPSSite: AF_200
-      cacheVPSCheckInterval: 1800
-      cacheVPSLivenessURL: https://vps.cern.ch/liveness
-      # cachePrefix: '""'
       autoscaler:
-        enabled: true
         cpuScaleThreshold: 20
         minReplicas: 10
         maxReplicas: 749
-      cpuLimit: 1
       scienceContainerPullPolicy: Always
       nodeSelector:
         cvmfs: "True"
@@ -173,9 +78,6 @@ spec:
 
     postgresql:
       primary:
-        persistence:
-          enabled: false
-          storageClass: rook-ceph-block
         nodeSelector:
           storage: "rook"
         extendedConfiguration: |
@@ -183,7 +85,6 @@ spec:
       global:
         postgresql:
           auth:
-            database: servicex
             existingSecret: servicex-secrets
             secretKeys:
               adminPasswordKey: postgresql-password
@@ -191,11 +92,6 @@ spec:
     minio:
       auth:
         existingSecret: servicex-secrets
-      tls:
-        enabled: false
-      service:
-        ports:
-          api: 9000
       ingress:
         enabled: true
         annotations:
@@ -213,19 +109,8 @@ spec:
           acme.cert-manager.io/http01-edit-in-place: "true"
         hostname: "testing-3-minio.servicex.ssl-hep.org"
 
-    # minioCleanup:
-    #   tag: "develop"
-    #   enabled: true
-    #   schedule: "0 */8 * * *"
-    #   maxAge: 30
-    #   maxSize: "1500G"
-    #   normSize: "1T"
-
     gridAccount: sxatlas
 
-    rbacEnabled: true
-
-    ### secrets location
     secrets: servicex-secrets
 
     logging:
