@@ -80,6 +80,7 @@ spec:
     didFinder:
       rucio:
         enabled: true
+        tag: v1.9.0-certificates
       CERNOpenData:
         enabled: false
 
