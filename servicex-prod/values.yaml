@@ -12,7 +12,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: servicex-repo
-      version: "1.9.0"
+      version: "1.9.1"
   interval: 5m
   values:
     objectStore:
@@ -95,7 +95,6 @@ spec:
         enabled: true
       cmssw-5-3-32:
         enabled: true
-
     transformer:
       scienceContainerPullPolicy: Always
       # cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'
