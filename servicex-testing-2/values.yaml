@@ -162,7 +162,7 @@ spec:
         hostname: "testing-2-minio.servicex.ssl-hep.org"
 
     dataLifecycle:
-      enabled: false
+      enabled: true
       schedule: "* */8 * * *"
       retention: "2 days ago"
 
