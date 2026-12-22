@@ -29,7 +29,8 @@ spec:
           enabled: true
 
     app:
-      tag: log-cleanup
+      image: ponyisi/servicex_app
+      tag: long-running-cleanup
       adminEmail: bengal1@illinois.edu
       pullPolicy: Always
       auth: true
@@ -80,7 +81,6 @@ spec:
     didFinder:
       rucio:
         enabled: true
-        tag: v1.9.0-certificates
       CERNOpenData:
         enabled: false
 
