@@ -32,7 +32,7 @@ spec:
     app:
       adminEmail: bengal1@illinois.edu
       pullPolicy: Always
-      tag: temporal
+      tag: htcondor
       auth: true
       replicas: 1
       logLevel: INFO
@@ -83,38 +83,64 @@ spec:
         enabled: true
         replicaSorterEnabled: true
         geoIPURL: https://ponyisi.web.cern.ch/public/GeoLite2-City.mmdb
-        tag: temporal
+        tag: htcondor
       CERNOpenData:
         enabled: true
-        tag: temporal
+        tag: htcondor
       xrootd:
         enabled: true
+<<<<<<< Updated upstream
         tag: temporal
       atlasopenmagic:
         tag: temporal
       servicex:
         tag: temporal
+=======
+        tag: htcondor
+      atlasopenmagic:
+        tag: htcondor
+      servicex:
+        tag: htcondor
+
+    # Shared by the code generators, the app, the orchestrator and every transformer
+    # pilot, so it needs ReadWriteMany, which rook-ceph-block can't do
+    generatedCode:
+      storageClass: rook-cephfs
+>>>>>>> Stashed changes
 
     codeGen:
       uproot-raw:
         enabled: true
+        tag: htcondor
       uproot:
         enabled: true
+        tag: htcondor
       python:
         enabled: true
+        tag: htcondor
       atlasr21:
         enabled: true
+        tag: htcondor
       atlasr22:
         enabled: true
+        tag: htcondor
       cmssw-5-3-32:
         enabled: true
+        tag: htcondor
+      # On by default in the chart
+      atlasr25:
+        tag: htcondor
+      rdataframe:
+        tag: htcondor
+      topcp:
+        tag: htcondor
 
     transformer:
       # cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094"'
       cacheVPSSite: AF_200
       cacheVPSCheckInterval: 1800
       cacheVPSLivenessURL: https://vps.cern.ch/liveness
-      sidecarTag: temporal
+      sidecarTag: htcondor
       # Most transformer pilots the orchestrator runs at once across all requests,
       # given to the oldest requests first. 0 for no cluster-wide cap.
       # Requests that get no slot wait in line; size it so none waits for hours.
@@ -128,10 +154,22 @@ spec:
 
 
     orchestrator:
-      tag: temporal
+      tag: htcondor
       pullPolicy: Always
       logLevel: DEBUG
       workerBackend: kubernetes
+      pilot:
+        temporal:
+          # The transformer pilots reach Temporal from outside, through the mTLS Ingress
+          # below. Everything else in the release uses the in-cluster address.
+          address: testing-4-temporal.servicex.ssl-hep.org:443
+          tlsSecret: servicex-release-testing-4-temporal-pilot-tls
+          ingress:
+            enabled: true
+            host: testing-4-temporal.servicex.ssl-hep.org
+            tls:
+              certManager:
+                enabled: true
       database:
         existingSecret: servicex-orchestrator-db
 
