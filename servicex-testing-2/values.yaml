@@ -16,8 +16,6 @@ spec:
   interval: 5m
 
   values:
-    x509Secrets:
-      tag: htcondor
 
     objectStore:
       enabled: true

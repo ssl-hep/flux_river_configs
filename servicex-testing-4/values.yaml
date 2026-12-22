@@ -76,6 +76,8 @@ spec:
         existingPasswordSecret: servicex-secrets
     x509Secrets:
       vomsOrg: atlas
+      tag: htcondor
+
     didFinder:
       rucio:
         servicex_latitude: 41.78
