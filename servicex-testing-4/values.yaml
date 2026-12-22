@@ -89,13 +89,6 @@ spec:
         tag: htcondor
       xrootd:
         enabled: true
-<<<<<<< Updated upstream
-        tag: temporal
-      atlasopenmagic:
-        tag: temporal
-      servicex:
-        tag: temporal
-=======
         tag: htcondor
       atlasopenmagic:
         tag: htcondor
@@ -106,7 +99,6 @@ spec:
     # pilot, so it needs ReadWriteMany, which rook-ceph-block can't do
     generatedCode:
       storageClass: rook-cephfs
->>>>>>> Stashed changes
 
     codeGen:
       uproot-raw:
