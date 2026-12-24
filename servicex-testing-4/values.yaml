@@ -151,7 +151,7 @@ spec:
       tag: htcondor
       pullPolicy: Always
       logLevel: DEBUG
-      workerBackend: kubernetes
+      workerBackend: htcondor
       pilot:
         temporal:
           # The transformer pilots reach Temporal from outside, through the mTLS Ingress
@@ -164,6 +164,20 @@ spec:
             tls:
               certManager:
                 enabled: true
+      # The UChicago AF's pool. Only requests that use the combined_root science image
+      # (uproot, uproot-raw, python, rdataframe) work on it for now.
+      htcondor:
+        collector: condor.af.uchicago.edu
+        schedd: login04.af.uchicago.edu
+        # Created by hand, with an IDTOKEN under the key `token`. The pilots run as its user.
+        tokenSecret: htcondor-token
+        # HTCondor pilots don't use transformer.cacheVPSSite
+        cacheVPSSite: AF_200
+        # Images converted beforehand with `apptainer pull`. {slug} is the image's name with
+        # / : and @ made _. Convert the sidecar again whenever its htcondor tag moves.
+        imageTemplate: /home/bengal1/servicex-images/{slug}.sif
+        # Where requests with result-destination: volume write
+        resultsDir: /home/bengal1/servicex-results
       database:
         existingSecret: servicex-orchestrator-db
 
