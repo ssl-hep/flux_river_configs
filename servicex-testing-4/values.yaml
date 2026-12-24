@@ -178,6 +178,9 @@ spec:
         imageTemplate: /home/bengal1/servicex-images/{slug}.sif
         # Where requests with result-destination: volume write
         resultsDir: /home/bengal1/servicex-results
+        # A copy of each pilot's log, which is otherwise gone once its request completes:
+        # <request id>/<pilot name>.log. Nothing deletes them.
+        logsDir: /home/bengal1/servicex-logs
       database:
         existingSecret: servicex-orchestrator-db
 
