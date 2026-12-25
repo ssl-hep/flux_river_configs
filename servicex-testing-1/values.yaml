@@ -174,3 +174,8 @@ spec:
     ### secrets location
     secrets: servicex-secrets
 
+    logging:
+      vector:
+        enabled: true
+        transformer:
+          enabled: true
