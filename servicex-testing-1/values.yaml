@@ -9,18 +9,18 @@ spec:
   chart:
     spec:
       # # for Git repo
-      # chart: ./helm/servicex
-      # sourceRef:
-      #   kind: GitRepository
-      #   name: gitrepo
-      # # Rebuild the chart on every new commit, not only when Chart.yaml's version changes
-      # reconcileStrategy: Revision
-      # interval: 5m
-      # Below is Helm repo
-      chart: servicex
+      chart: ./helm/servicex
       sourceRef:
-        kind: HelmRepository
-        name: servicex-repo
+        kind: GitRepository
+        name: gitrepo
+      # Rebuild the chart on every new commit, not only when Chart.yaml's version changes
+      reconcileStrategy: Revision
+      interval: 5m
+      # Below is Helm repo
+      # chart: servicex
+      # sourceRef:
+      #   kind: HelmRepository
+      #   name: servicex-repo
       version: ">=1.9.0"
   interval: 5m
   values:
@@ -32,6 +32,7 @@ spec:
       useClientTLS: true
 
     app:
+      tag: objectstore-use-fsspec
       pullPolicy: Always
       auth: true
       replicas: 1
@@ -112,6 +113,7 @@ spec:
       cacheVPSLivenessURL: https://vps.cern.ch/liveness
       cachePrefix: '"c111.af.uchicago.edu:1094,c112.af.uchicago.edu:1094,c113.af.uchicago.edu:1094,c114.af.uchicago.edu:1094,c115.af.uchicago.edu:1094"'
       sidecarPullPolicy: Always
+      sidecarTag: objectstore-use-fsspec
       maxReplicas: 100
       initialReplicas: 1
       cpuLimit: 1
