@@ -80,6 +80,7 @@ spec:
         consumer_timeout = 36000000
 
     x509Secrets:
+      pullPolicy: Always
       vomsOrg: atlas
 
     didFinder:
