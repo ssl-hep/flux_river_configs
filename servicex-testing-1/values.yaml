@@ -25,11 +25,15 @@ spec:
   interval: 5m
   values:
     objectStore:
-      enabled: true
+      enabled: false
       internal: true
       publicURL: testing-1-minio.servicex.ssl-hep.org
       useTLS: false
       useClientTLS: true
+    xrootdStore:
+      enabled: true
+      host: eosuser.cern.ch
+      path: /eos/user/p/ponyisi/servicex
 
     app:
       tag: objectstore-use-fsspec
